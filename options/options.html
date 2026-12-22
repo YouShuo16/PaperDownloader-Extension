@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载设置 · 知网批量下载助手</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="options-body">
+  <main class="options-shell">
+    <header class="hero options-hero">
+      <div class="brand">
+        <span class="brand-icon"><img src="../icons/icon48.png" alt=""></span>
+        <div class="brand-text">
+          <h1>知网批量下载助手</h1>
+          <p>设置 · 让下载更贴合你的节奏</p>
+        </div>
+      </div>
+      <button class="hero-link" id="close-options" type="button">
+        返回下载
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <div class="options-content">
+      <div class="options-intro">
+        <div>
+          <span class="eyebrow">下载设置</span>
+          <h2>按自己的方式下载</h2>
+          <p>改动会自动保存，并用于下一次新任务；正在运行的任务不会被中途改变。</p>
+        </div>
+        <span class="save-state" id="save-state" role="status" aria-live="polite">自动保存</span>
+      </div>
+
+      <div class="options-grid">
+        <div class="options-main">
+          <section class="card options-card" aria-labelledby="basics-title">
+            <div class="section-head options-section-head">
+              <div>
+                <h3 id="basics-title">下载偏好</h3>
+                <p class="section-desc">决定下载什么、同时处理多少，以及保存到哪里。</p>
+              </div>
+              <span class="section-index" aria-hidden="true">01</span>
+            </div>
+
+            <fieldset class="settings-fieldset" id="settings-fieldset">
+              <div class="form-group">
+                <div class="form-label" id="format-label">下载格式</div>
+                <div class="segmented options-segmented" role="radiogroup" aria-labelledby="format-label">
+                  <label class="segment"><input type="radio" name="format" value="pdf-first"><span>PDF 优先</span></label>
+                  <label class="segment"><input type="radio" name="format" value="pdf"><span>仅 PDF</span></label>
+                  <label class="segment"><input type="radio" name="format" value="caj"><span>仅 CAJ</span></label>
+                </div>
+                <p class="hint" id="format-hint">优先下载 PDF，没有 PDF 时自动改用 CAJ。</p>
+              </div>
+
+              <div class="field-grid number-grid">
+                <div class="form-group">
+                  <label class="form-label" for="concurrency">同时处理</label>
+                  <div class="input-wrap number-wrap" id="concurrency-wrap">
+                    <input id="concurrency" name="concurrency" type="number" min="1" max="8" step="1" inputmode="numeric" autocomplete="off" aria-describedby="concurrency-hint concurrency-error">
+                    <span class="unit" aria-hidden="true">路</span>
+                  </div>
+                  <p class="hint" id="concurrency-hint">每轮最多 2 篇并行；本轮全部结束后，按“每轮下载间隔”进入下一轮。</p>
+                  <p class="field-error" id="concurrency-error" role="alert" hidden>请输入 1–8 的整数。</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="download-interval">每轮下载间隔</label>
+                  <div class="input-wrap number-wrap" id="download-interval-wrap">
+                    <input id="download-interval" name="download-interval" type="number" min="0" max="60" step="1" inputmode="numeric" autocomplete="off" aria-describedby="download-interval-hint download-interval-error">
+                    <span class="unit" aria-hidden="true">秒</span>
+                  </div>
+                  <p class="hint" id="download-interval-hint">0 秒表示一轮全部处理完后立即开始下一轮。</p>
+                  <p class="field-error" id="download-interval-error" role="alert" hidden>请输入 0–60 的整数。</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="folder">保存目录</label>
+                <div class="input-wrap options-input-wrap">
+                  <span class="path-prefix" aria-hidden="true">下载 /</span>
+                  <input id="folder" name="folder" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="留空 = 浏览器默认下载目录">
+                </div>
+                <p class="hint">留空直接保存到浏览器默认下载目录；也可填写最多 3 级子目录。保存或离开输入框时会自动清理多余空格。</p>
+              </div>
+
+              <div class="switch-row">
+                <div class="switch-copy">
+                  <label for="skip-completed">跳过已下载文献</label>
+                  <p class="hint">按标题记录匹配成功下载的文献，避免重复下载；失败或取消的文献不会被跳过。</p>
+                </div>
+                <label class="switch">
+                  <input id="skip-completed" type="checkbox">
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="card options-card" aria-labelledby="timeout-title">
+            <div class="section-head options-section-head">
+              <div>
+                <h3 id="timeout-title">等待与超时</h3>
+                <p class="section-desc">网络较慢或机构登录跳转较久时，可以给每篇文献更充裕的时间。</p>
+              </div>
+              <span class="section-index" aria-hidden="true">02</span>
+            </div>
+
+            <div class="field-grid">
+              <div class="form-group">
+                <label class="form-label" for="wait-seconds">详情页最长等待</label>
+                <div class="input-wrap number-wrap" id="wait-wrap">
+                  <input id="wait-seconds" name="wait-seconds" type="number" min="10" max="300" step="5" inputmode="numeric" autocomplete="off" aria-describedby="wait-hint wait-error">
+                  <span class="unit" aria-hidden="true">秒</span>
+                </div>
+                <p class="hint" id="wait-hint">打开详情页后等待下载按钮出现的上限。可填 10–300 秒，默认 90 秒。</p>
+                <p class="field-error" id="wait-error" role="alert" hidden>请输入 10–300 之间的秒数。</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="download-timeout-seconds">下载无进展超时</label>
+                <div class="input-wrap number-wrap" id="download-timeout-wrap">
+                  <input id="download-timeout-seconds" name="download-timeout-seconds" type="number" min="30" max="900" step="10" inputmode="numeric" autocomplete="off" aria-describedby="download-timeout-hint download-timeout-error">
+                  <span class="unit" aria-hidden="true">秒</span>
+                </div>
+                <p class="hint" id="download-timeout-hint">超过这段时间没有收到新数据才会停止等待；有进度会重新计时。可填 30–900 秒，默认 180 秒。</p>
+                <p class="field-error" id="download-timeout-error" role="alert" hidden>请输入 30–900 之间的秒数。</p>
+              </div>
+            </div>
+
+            <div class="info-tip">
+              <span class="info-tip-icon" aria-hidden="true">i</span>
+              <p>遇到登录或安全验证时，等待计时会重新开始，验证完成后自动继续；本任务会降为单篇，但这里保存的并行度不会改变。</p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="options-side">
+          <section class="card options-card preview-card" aria-labelledby="summary-title">
+            <div class="section-head options-section-head">
+              <div>
+                <h3 id="summary-title">当前方案</h3>
+                <p class="section-desc">一眼确认现在的下载方式。</p>
+              </div>
+            </div>
+            <dl class="summary-list">
+              <div><dt>并行度</dt><dd id="summary-concurrency">2 路并行</dd></div>
+              <div><dt>轮次间隔</dt><dd id="summary-interval">0 秒</dd></div>
+              <div><dt>下载格式</dt><dd id="summary-format">PDF 优先</dd></div>
+              <div><dt>保存目录</dt><dd id="summary-folder">浏览器默认下载目录</dd></div>
+              <div><dt>已下载文献</dt><dd id="summary-skip">自动跳过</dd></div>
+              <div><dt>等待上限</dt><dd id="summary-timeouts">页面 90 秒 · 下载 180 秒</dd></div>
+            </dl>
+          </section>
+
+          <section class="card options-card guide-card" aria-labelledby="guide-title">
+            <h3 id="guide-title">怎么选更合适？</h3>
+            <ul class="guide-list">
+              <li><strong>速度优先</strong><span>先从 2 路试起，可在 1–8 路之间按网络状况逐步调高；不要一次拉满。</span></li>
+              <li><strong>稳定优先</strong><span>容易触发验证时用 1–2 路，并把每轮下载间隔设为 1–3 秒。</span></li>
+              <li><strong>页面很慢</strong><span>把“详情页最长等待”调到 120–180 秒。</span></li>
+              <li><strong>大文件</strong><span>下载仍在进行时不会超时；只有长时间无新数据才触发。</span></li>
+            </ul>
+          </section>
+
+          <section class="card options-card reset-card" aria-labelledby="reset-title">
+            <h3 id="reset-title">恢复默认设置</h3>
+            <p class="section-desc">只重置这里和弹窗中的下载设置，不会清空已下载记录或删除任何文件。</p>
+            <button class="reset-btn" id="reset-settings" type="button">恢复默认设置</button>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="options-footer">
+        <span>设置保存在本机浏览器中，不会上传。</span>
+        <span>请遵守知网使用条款；本工具不会绕过登录、验证码或付费限制。</span>
+      </footer>
+    </div>
+  </main>
+  <script src="../shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
